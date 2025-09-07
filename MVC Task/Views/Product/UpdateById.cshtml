@@ -1,0 +1,15 @@
+﻿@{
+	var pr = ViewData["PR"] as Product;
+}
+<div>
+	<form asp-action="UptadeById">
+		<input type="hidden" name="Id" value="@pr.Id"/>
+		<p>Name</p>
+		<input type="text" name="Name" value="@pr.Name" />
+		<p>Description</p>
+		<input type="text" name="Description" value="@pr.Description" />
+		<p>Price</p>
+		<input type="number" name="Price" value="@pr.Price" />
+		<button asp-action="UpdateById">Update</button>
+	</form>
+</div>

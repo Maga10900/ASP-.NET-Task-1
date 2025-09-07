@@ -1,0 +1,25 @@
+﻿@{
+	var products = ViewData["Products"] as List<Product>;
+	var pr = ViewData["PR"] as Product;
+}
+<div>
+	<form method="post" asp-action="GetById">
+		<input type="number" name="Id" />
+		<button asp-action="GetById" type="submit">Search</button>
+	</form>
+	@if (products != null)
+	{
+
+		@foreach (var item in products)
+		{
+			@if (item == pr)
+			{
+				<p>Id-@item.Id</p>
+				<p>Name-@item.Name</p>
+				<p>Description-@item.Description</p>
+				<p>Price-@item.Price</p>
+				<p><a asp-action="GetAll">Go Back</a></p>
+			}
+		}
+	}
+</div>

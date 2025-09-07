@@ -1,0 +1,24 @@
+﻿@{
+	var products = ViewData["Products"] as List<Product>;
+
+}
+
+<div>
+	@foreach (var item in products)
+	{
+		<ol>
+			<li>@item.Id</li>
+			<li>@item.Name</li>
+			<li>@item.Description</li>
+			<li>@item.Price</li>
+			<li>
+				<form asp-action="DeleteProductById" method="post">
+
+					<input  type="hidden" name="Id" value="@item.Id"/>
+					<button asp-action="DeleteProductById">Delete</button>
+					<button asp-action="UpdateById">Update</button>
+				</form>
+			</li>
+		</ol>
+	}
+</div>
